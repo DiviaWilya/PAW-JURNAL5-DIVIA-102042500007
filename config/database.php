@@ -12,7 +12,8 @@ if (! empty($sslCaPath)) {
     $resolvedSslCa = $isAbsolute ? $sslCaPath : base_path($sslCaPath);
 }
 
-$sslCaKey = defined('Pdo\Mysql::ATTR_SSL_CA') ? \Pdo\Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA;
+// 1009 = nilai konstanta PDO::MYSQL_ATTR_SSL_CA (aman saat build di Railway)
+$sslCaKey = 1009;
 
 return [
 
